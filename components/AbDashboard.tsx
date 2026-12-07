@@ -30,13 +30,10 @@ type Report = {
 }
 
 const NAMES: Record<string, string> = {
-  'headline:a': 'A · Rotating benefit (control)',
-  'headline:b': 'B · Dream outcome',
-  'headline:c': 'C · Pain-led',
+  'headline:a': 'A · Better marketing ROI (control)',
   'headline:d': 'D · Result + 30 days + control',
-  'cta:a': 'A · “Book a demo” (control)',
-  'cta:b': 'B · “Book my 30-minute demo”',
-  'cta:c': 'C · Inline work-email capture',
+  'cta:a': 'A · Button (control)',
+  'cta:c': 'C · Inline work-email field',
 }
 
 function Table({ rows, title, srm }: { rows: Row[]; title: string; srm?: Srm }) {

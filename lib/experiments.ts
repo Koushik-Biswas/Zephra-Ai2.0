@@ -8,14 +8,18 @@
  *  3. Every analytics event carries variant + segment.
  *  4. /ab (dashboard) and /api/ab-report show lift, significance, SRM & sample size.
  *
- * QA: force a variant with `/?ab=hd-cc` and a segment with `/?seg=search`.
+ * QA: force a variant with `/?ab=hd-cc` (arms: ha|hd × ca|cc) and a segment with `/?seg=search`.
  */
 
 export const EXPERIMENTS = {
-  /** a = rotating benefit (source, control) · b = dream outcome · c = pain-led · d = three-part formula */
-  headline: { variants: ['a', 'b', 'c', 'd'] as const, weights: [25, 25, 25, 25], label: 'Hero headline' },
-  /** a = "Book a demo" (control) · b = "Book my 30-minute demo" · c = inline work-email capture */
-  cta: { variants: ['a', 'b', 'c'] as const, weights: [34, 33, 33], label: 'Hero CTA' },
+  /**
+   * Two arms each, so a test can finish on modest traffic.
+   * Headline: a = source benefit headline (control) · d = three-part formula (result + 30 days + control).
+   * CTA: a = "Book a demo" button (control) · c = inline work-email field.
+   * Letters are kept stable so historic data stays comparable. Add arms here; routes regenerate.
+   */
+  headline: { variants: ['a', 'd'] as const, weights: [50, 50], label: 'Hero headline' },
+  cta: { variants: ['a', 'c'] as const, weights: [50, 50], label: 'Hero CTA' },
 }
 
 export const SEGMENTS = ['direct', 'search', 'social', 'warm'] as const
@@ -37,7 +41,7 @@ export function encodeVariant(v: Variant): string {
 }
 
 export function decodeVariant(key: string | null | undefined): Variant | null {
-  const m = /^h([abcd])-c([abc])$/.exec(key ?? '')
+  const m = /^h([ad])-c([ac])$/.exec(key ?? '')
   return m ? { headline: m[1] as HeadlineVariant, cta: m[2] as CtaVariant } : null
 }
 

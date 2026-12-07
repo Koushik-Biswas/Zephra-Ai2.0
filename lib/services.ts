@@ -1,4 +1,4 @@
-import { control, faq, howItWorks, scenarios, services, site } from './content'
+import { faq, howItWorks, scenarios, services, site } from './content'
 
 export type Service = (typeof services)[number]
 
@@ -18,5 +18,3 @@ export function getService(slug: string) {
     url: `${site.url}/platform/${svc.slug}`,
   }
 }
-
-export const guardrails = control.rules

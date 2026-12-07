@@ -40,7 +40,8 @@ export function JsonLd() {
       },
       {
         '@type': 'FAQPage',
-        mainEntity: faq.items.map((i) => ({
+        // Must match the questions visible on the page.
+        mainEntity: faq.home.map((n) => faq.items[n]).map((i) => ({
           '@type': 'Question',
           name: i.q,
           acceptedAnswer: { '@type': 'Answer', text: i.a },

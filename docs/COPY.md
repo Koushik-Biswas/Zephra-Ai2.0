@@ -4,6 +4,8 @@ Source: `zephra-homepage-final-v9.html` only. No external claims.
 Rules: short sentences, no em dashes or en dashes (only `&`, commas or "and").
 Live copy lives in `lib/content.ts`. Edit there, not in components.
 
+Sections 1 to 4 are a **copy bank**: test-ready alternatives, not all on the page. The page was cut back to the essentials so it reads like a product, not a brochure. What is live is marked **(live)**.
+
 ## 1. Pain to proof headlines (5 variations)
 
 | # | Headline | Structure |
@@ -11,14 +13,14 @@ Live copy lives in `lib/content.ts`. Edit there, not in components.
 | 1 | Stop paying for leads that never buy. Optimise for the ones that become customers. | Direct warning & guidance |
 | 2 | Getting leads but no customers? It’s not a traffic problem, it’s a lead quality problem. | Pain callout with reframe (question) |
 | 3 | Tired of juggling ad platforms, tools and people? Here’s one place that runs it all. | Empathy question with fix (question) |
-| 4 | More leads won’t grow your business. Better leads, guided by your sales feedback, will. | Bold claim **(live as the Pain section H2)** |
+| 4 | More leads won’t grow your business. Better leads, guided by your sales feedback, will. | Bold claim |
 | 5 | You’ve worked hard for every enquiry, and now your campaigns can learn which ones become customers. | Single-sentence validation & promise |
 
 2 of 5 are questions. All under 20 words.
 
 ## 2. Value propositions
 
-8 genuinely distinct differentiators were found in the source file, so all 8 are provided.
+8 genuinely distinct differentiators were found in the source file. The homepage uses 3 of them in **Why Zephra (live)**: sales-informed optimisation, one AI across three channels, evidence before action. Control (#5) has its own section. The rest feed the FAQ, service pages and closing CTA.
 
 | # | Core differentiator | Conversion-focused headline |
 |---|---------------------|-----------------------------|
@@ -48,8 +50,10 @@ On-page primary CTA is A/B tested:
 | Arm | Label | Format |
 |-----|-------|--------|
 | A (control) | Book a demo | Button |
-| B | Book my 30-minute demo | Button, time made explicit |
 | C | Book a demo | Inline "Work email" field + button (small first "yes", lands on step 2 of /demo) |
+
+Arm B ("Book my 30-minute demo") was retired to keep 2 arms per test at launch traffic. The closing section uses the similar "Book a 30-minute demo".
+
 Risk reducers always sit under the button: "30-minute demo · No ad-account access needed to book".
 
 ## 4. Sub-headline V2 (mechanism)
@@ -72,10 +76,12 @@ Every variant carries the SEO kicker **inside the H1**: "AI marketing platform f
 
 | Key | Headline | Angle |
 |-----|----------|-------|
-| A (control) | Zephra, the AI marketing platform that **[drives better marketing ROI / runs your campaigns end to end / optimises for leads that convert / reduces wasted ad spend / understands your business / optimises your campaigns 24/7]** | Rotating, from source |
-| B | Turn your ad spend into customers, **not just more leads.** | Dream outcome |
-| C | Stop paying for leads **that never become customers.** | Pain-led |
-| D | More qualified leads in 30 days, **without losing control of your ad spend.*** | Three-part formula |
+| A (control, live) | Zephra, the AI marketing platform **that drives better marketing ROI.** | Category + outcome, from source |
+| D (live) | More qualified leads in 30 days, **without losing control of your ad spend.*** | Three-part formula |
+| B (bank) | Turn your ad spend into customers, **not just more leads.** | Dream outcome |
+| C (bank) | Stop paying for leads **that never become customers.** | Pain-led |
+
+A vs D is the live test (50 / 50). The rotating headline was removed to keep the H1 still, readable and easy to attribute in tests. B and C are ready for the next test.
 
 Headline D breakdown:
 
@@ -87,17 +93,19 @@ Headline D breakdown:
 
 *Footnote under the hero: "Selected reported result: +60% qualified high-value leads over 30 days. Individual outcomes vary."
 
-Each headline also tells the hero visual what to highlight (copy reinforcement): A highlights the chart, channels, funnel, spend cap, next move or 24/7 chip in sync with the rotating phrase. B & C highlight the funnel. D highlights the chart and the spend cap.
+The hero panel reinforces both headlines with the same proof: a sample funnel (enquiries → qualified → opportunities), a decision log where the spend-related change waits for YOUR approval, and the footer line "Spend cap ₹60k · Unchanged".
 
 ## 6. Value proposition layers (hero)
+
+The benefit bullets were removed from the hero. The product panel carries that job visually.
+
 
 | Layer | Job | Copy |
 |-------|-----|------|
 | 1. Headline | Promise | A/B variant above |
 | 2. Sub-headline | Pain + mechanism | **[segment pain line]** Zephra connects lead quality & sales feedback to your campaigns. Then it decides what to change next, 24/7. |
-| 3. Bullets | Proof of the 3 biggest benefits | ✓ Optimised for leads that convert, not clicks ✓ Google, Meta & LinkedIn Ads in one place ✓ Your spending limits & approvals, always |
-| 4. CTA + micro | Action + risk reducer | Book a demo · "30-minute demo · No ad-account access needed to book" |
-| 5. Proof | Social proof above the fold | Trusted by Klüber Lubrication & OKS · +60% qualified high-value leads, measured over 30 days* |
+| 3. CTA + micro | Action + risk reducer | Book a demo · "30-minute demo · No ad-account access needed to book" |
+| 4. Proof | Social proof above the fold | Trusted by Klüber Lubrication & OKS · +60% qualified high-value leads, measured over 30 days* |
 
 ## 7. Segment copy (traffic-source decision tree)
 
@@ -114,8 +122,7 @@ The promise never changes. Only the pain line, secondary CTA and nav adapt to in
 
 - Title: Give your marketing the attention it deserves.
 - Urgency: Every week your campaigns optimise for clicks, budget goes to leads that never become customers. **Let’s fix that.**
-- Recap, "Here’s everything you get": strategy & audiences, messaging & creative, landing pages, campaigns & budgets, tracking, optimisation, spending limits & approvals, a 24/7 engine.
-- Offer ladder: **Book a 30-minute demo** (Recommended) · **Get a free ad account assessment** (Free, 10 to 15 minutes, no campaign changes).
+- Offer ladder: **Book a 30-minute demo** · **Get a free ad account assessment**.
 - Doubt killers: No ad-account access to book · No campaign changes · Revoke access anytime · Ad spend stays separate.
 
 No fake countdowns or scarcity. The urgency is the real cost of waiting.

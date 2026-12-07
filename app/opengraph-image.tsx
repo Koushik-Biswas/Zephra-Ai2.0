@@ -15,26 +15,27 @@ export default function OgImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 72,
-          background: 'radial-gradient(circle at 85% 10%, #0e4a43 0%, #0b141b 55%)',
-          color: '#f4f7f8',
+          background: '#f6f5f1',
+          color: '#151513',
+          borderTop: '12px solid #0b7d66',
           fontFamily: 'sans-serif',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 40, fontWeight: 700 }}>
-          <div style={{ width: 56, height: 56, borderRadius: 16, background: '#00c4a1', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0f1923', fontSize: 34 }}>
+          <div style={{ width: 56, height: 56, borderRadius: 16, background: '#0b7d66', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff', fontSize: 34 }}>
             Z
           </div>
-          zephra<span style={{ color: '#00c4a1', fontSize: 30, marginLeft: 6 }}>AI</span>
+          zephra<span style={{ color: '#8a877e', fontSize: 30, marginLeft: 6 }}>AI</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <div style={{ fontSize: 66, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2, maxWidth: 980 }}>
+          <div style={{ fontSize: 66, fontWeight: 600, lineHeight: 1.06, letterSpacing: -2.5, maxWidth: 980 }}>
             The AI marketing platform that drives better marketing ROI.
           </div>
-          <div style={{ fontSize: 28, color: '#b5c4ce' }}>Google · Meta · LinkedIn Ads, optimised for leads that convert.</div>
+          <div style={{ fontSize: 28, color: '#6f6c64' }}>For Google, Meta & LinkedIn Ads. Optimised for leads that convert.</div>
         </div>
-        <div style={{ display: 'flex', gap: 40, fontSize: 26, color: '#00c4a1', fontWeight: 700 }}>
+        <div style={{ display: 'flex', gap: 40, fontSize: 26, color: '#151513', fontWeight: 700 }}>
           <span>Book a 30-minute demo</span>
-          <span style={{ color: '#b5c4ce' }}>zephraai.com</span>
+          <span style={{ color: '#6f6c64' }}>zephraai.com</span>
         </div>
       </div>
     ),

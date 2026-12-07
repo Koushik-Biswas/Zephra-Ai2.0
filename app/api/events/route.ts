@@ -2,7 +2,7 @@ import { appendRecord, clip } from '@/lib/store'
 import { decodeVariant, isSegment } from '@/lib/experiments'
 import { isBot } from '@/lib/traffic'
 
-const ALLOWED = new Set(['page_view', 'cta_click', 'scroll_depth', 'demo_step1', 'demo_submit', 'tour_open', 'tour_complete'])
+const ALLOWED = new Set(['page_view', 'cta_click', 'scroll_depth', 'demo_step1', 'demo_submit'])
 
 export async function POST(request: Request) {
   // Bots never enter experiment data.

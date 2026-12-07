@@ -5,6 +5,7 @@ import { Icon } from '@/components/Icon'
 import { Navbar } from '@/components/Navbar'
 import { PageEffects } from '@/components/PageEffects'
 import { ctaLabels, demoPage, results } from '@/lib/content'
+import { Accent } from '@/components/Accent'
 
 export const metadata: Metadata = {
   title: 'Book a demo',
@@ -16,33 +17,26 @@ export default function DemoPage() {
   return (
     <>
       <Navbar base="/" ctaLabel={ctaLabels.a} />
-      <main className="demo-page" id="main">
-        <div className="hero-bg" aria-hidden="true">
-          <div className="hero-grid-lines" />
-          <div className="hero-glow hero-glow-1" />
-        </div>
+      <main className="page-hero demo-page" id="main">
         <div className="wrap demo-layout">
           <div className="demo-copy">
             <p className="eyebrow">{demoPage.eyebrow}</p>
-            <h1>{demoPage.title}</h1>
+            <h1>
+              <Accent text={demoPage.title} />
+            </h1>
             <p className="lead">{demoPage.sub}</p>
             <h2 className="demo-h">In 30 minutes, you’ll see:</h2>
-            <ul className="checks checks-lg">
+            <ul className="checks">
               {demoPage.bullets.map((b) => (
                 <li key={b}>
-                  <Icon name="check" size={18} />
+                  <Icon name="check" size={17} />
                   {b}
                 </li>
               ))}
             </ul>
-            <div className="demo-proof">
-              <span className="mono">{results.clientsLabel}</span>
-              <div>
-                {results.clients.map((c) => (
-                  <strong key={c}>{c}</strong>
-                ))}
-              </div>
-            </div>
+            <p className="demo-proof">
+              {results.clientsLabel}: <strong>{results.clients.join(' & ')}</strong>
+            </p>
           </div>
           <DemoForm />
         </div>

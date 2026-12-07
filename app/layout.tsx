@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from 'next/font/google'
 import { site } from '@/lib/content'
 import './globals.css'
 
-const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', weight: ['500', '600'] })
+const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
+const serif = Instrument_Serif({ subsets: ['latin'], variable: '--font-serif', display: 'swap', weight: '400', style: ['normal', 'italic'] })
+const mono = IBM_Plex_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', weight: ['400', '500'] })
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -36,18 +37,18 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  colorScheme: 'dark light',
-  themeColor: '#0b141b',
+  colorScheme: 'light',
+  themeColor: '#f6f5f1',
 }
 
-/** Runs before paint: applies the saved theme so there is no flash. */
-const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('zx-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})()`
+/** Runs before paint: marks JS as available so reveal animations only apply when they can finish. */
+const jsScript = `document.documentElement.classList.add('js')`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: jsScript }} />
       </head>
       <body>{children}</body>
     </html>

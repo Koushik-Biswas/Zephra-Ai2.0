@@ -1,50 +1,40 @@
 import { ctaLabels, segmentCopy } from '@/lib/content'
 import { encodeVariant, type Route } from '@/lib/experiments'
-import { Closure } from './Closure'
+import { ClosingCta } from './ClosingCta'
 import { Control } from './Control'
 import { Faq } from './Faq'
 import { Footer } from './Footer'
 import { Hero } from './Hero'
 import { HowItWorks } from './HowItWorks'
 import { JsonLd } from './JsonLd'
-import { MidCta } from './MidCta'
 import { Navbar } from './Navbar'
 import { PageEffects } from './PageEffects'
-import { Pain } from './Pain'
 import { Results } from './Results'
-import { StickyCta } from './StickyCta'
-import { ValueProps } from './ValueProps'
+import { Why } from './Why'
 
 /**
- * High-converting anatomy (copy-first, every section answers the next question):
- *  1 Hero: what is it, why care, how, proof, act now (above the fold)
- *  2 Results: is it real?            3 Pain & teardown: is this my problem?
- *  4 Why Zephra: what do I get?      5 How it works: how much effort?
- *  6 Mid CTA: escalation             7 Trust & control: what's the risk?
- *  8 FAQ: remaining doubts           9 Closure: recap, offer stack, urgency
+ * Lean page, one question per section:
+ *  Hero: what is it, why care, act now · Results: is it real? · Why: why this, not ad-platform AI?
+ *  How it works: how much effort? · Control: what's the risk? · FAQ: anything left? · Closing ask.
  */
 export function LandingPage({ route }: { route: Route }) {
-  const ctaLabel = ctaLabels[route.cta]
   const variant = encodeVariant(route)
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Navbar ctaLabel={ctaLabel} focused={segmentCopy[route.segment].focusedNav} />
+      <Navbar ctaLabel={ctaLabels[route.cta]} focused={segmentCopy[route.segment].focusedNav} />
       <main id="main" data-variant={variant} data-segment={route.segment}>
         <Hero route={route} />
         <Results />
-        <Pain />
-        <ValueProps />
+        <Why />
         <HowItWorks />
-        <MidCta ctaLabel={ctaLabel} />
         <Control />
-        <Faq ctaLabel={ctaLabel} />
-        <Closure cta={route.cta} />
+        <Faq />
+        <ClosingCta />
       </main>
       <Footer />
-      <StickyCta ctaLabel={ctaLabel} />
       <PageEffects variantKey={variant} segment={route.segment} />
       <JsonLd />
     </>

@@ -22,21 +22,22 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 72,
-          background: 'radial-gradient(circle at 85% 10%, #0e4a43 0%, #0b141b 55%)',
-          color: '#f4f7f8',
+          background: '#f6f5f1',
+          color: '#151513',
+          borderTop: '12px solid #0b7d66',
           fontFamily: 'sans-serif',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 36, fontWeight: 700 }}>
-          zephra<span style={{ color: '#00c4a1', fontSize: 28, marginLeft: 6 }}>AI</span>
-          <span style={{ color: '#8196a2', fontSize: 24, marginLeft: 24 }}>
+          zephra<span style={{ color: '#8a877e', fontSize: 28, marginLeft: 6 }}>AI</span>
+          <span style={{ color: '#6f6c64', fontSize: 24, marginLeft: 24 }}>
             Step {svc?.stepData.n} of 06 · {svc?.stepData.tagline}
           </span>
         </div>
-        <div style={{ fontSize: 62, fontWeight: 700, lineHeight: 1.1, letterSpacing: -2, maxWidth: 1040 }}>{svc?.h1}</div>
-        <div style={{ display: 'flex', gap: 32, fontSize: 26, color: '#00c4a1', fontWeight: 700 }}>
+        <div style={{ fontSize: 62, fontWeight: 600, lineHeight: 1.08, letterSpacing: -2.5, maxWidth: 1040 }}>{svc?.h1}</div>
+        <div style={{ display: 'flex', gap: 32, fontSize: 26, color: '#151513', fontWeight: 700 }}>
           <span>Book a 30-minute demo</span>
-          <span style={{ color: '#b5c4ce' }}>zephraai.com</span>
+          <span style={{ color: '#6f6c64' }}>zephraai.com</span>
         </div>
       </div>
     ),

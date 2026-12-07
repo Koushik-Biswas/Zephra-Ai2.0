@@ -2,16 +2,16 @@
 
 A conversion-focused landing page for **Zephra AI**, the AI marketing platform for Google, Meta & LinkedIn Ads.
 
-Built with **Next.js 16** (App Router), **React 19**, **TypeScript** and plain CSS. It ships with server-side A/B testing, a traffic-source decision tree, a first-party analytics pipeline with a stats dashboard, six SEO service pages, and premium dark & light themes.
+Built with **Next.js 16** (App Router), **React 19**, **TypeScript** and plain CSS. It ships with server-side A/B testing, a traffic-source decision tree, a first-party analytics pipeline with a stats dashboard, six SEO service pages, and a premium, light-only design system.
 
 ## Highlights
 
-- **48 pre-rendered page variants**: 4 headlines × 3 CTA styles × 4 traffic segments, served as static HTML with no flicker.
+- **16 pre-rendered page variants**: 2 headlines × 2 CTA styles × 4 traffic segments, served as static HTML with no flicker.
 - **A/B report with real statistics**: two-proportion z-test, required sample size, sample-ratio-mismatch (SRM) check, and lift vs control, all shown on an `/ab` dashboard.
 - **Message match by traffic source**: Google Ads, social, email/returning and direct visitors each get their own pain line, secondary CTA and nav.
-- **Above-the-fold engineering**: the primary CTA and client proof are visible without scrolling on 56/56 tested viewport × variant combinations (360×740 to 1920×1080).
+- **Above-the-fold engineering**: the primary CTA and client proof are visible without scrolling on 28/28 tested viewport × variant combinations (360×740 to 1920×1080).
 - **SEO**: keyword H1s, 9 indexable pages, 6 JSON-LD schema types, sitemap, robots, per-page Open Graph images, and one canonical URL for every variant.
-- **Performance**: ~273 KB homepage, CLS 0, LCP under 2.5s on throttled mobile (lab).
+- **Performance**: ~253 KB homepage (149 KB JS), CLS 0, LCP ~1.8s on Slow 4G + 4x CPU (lab).
 - **Copy-first architecture**: every word lives in one file, `lib/content.ts`.
 
 ## Quick start
@@ -35,7 +35,7 @@ npm start            # http://localhost:3000
 | Script | What it does |
 |--------|--------------|
 | `npm run dev` | Development server with hot reload |
-| `npm run build` | Production build (pre-renders all 48 variants and the service pages) |
+| `npm run build` | Production build (pre-renders all 16 variants and the service pages) |
 | `npm start` | Serves the production build |
 | `npm run typecheck` | TypeScript check with no output files |
 
@@ -57,8 +57,8 @@ ZEPHRA_ADMIN_TOKEN=choose-a-long-random-string
 
 | Route | Description |
 |-------|-------------|
-| `/` | Homepage. `proxy.ts` rewrites it to one of the 48 static variants. |
-| `/v/<segment>--h<a-d>-c<a-c>` | The static variants. Internal only: blocked in `robots.txt`, canonical points to `/`. |
+| `/` | Homepage. `proxy.ts` rewrites it to one of the 16 static variants. |
+| `/v/<segment>--h<a|d>-c<a|c>` | The static variants. Internal only: blocked in `robots.txt`, canonical points to `/`. |
 | `/platform` | Capability hub: the 6-step engine. |
 | `/platform/<slug>` | 6 service pages: `strategy-audiences`, `messaging-creative`, `landing-pages`, `campaigns-budgets`, `tracking-analytics`, `optimisation`. |
 | `/demo` | 2-step demo form (work email first, then details). `?email=` skips to step 2. |
@@ -71,18 +71,16 @@ ZEPHRA_ADMIN_TOKEN=choose-a-long-random-string
 
 ## Page structure
 
-The homepage follows a high-converting order where each section answers the visitor's next question:
+The homepage is deliberately short (about 5,000px on desktop). Each section answers the visitor's next question, then gets out of the way:
 
-1. **Hero**: SEO kicker inside the H1, A/B headline, segment pain line + mechanism, 3 benefit bullets, primary & low-risk CTAs, risk reducer, client proof & +60% stat, animated product visual that highlights what the headline promises, and a 30-second product tour.
-2. **Results**: 3 qualified metrics with count-up, client names, testimonial slot.
-3. **Pain → proof**: 4 pain cards with matching CTAs and interactive scenario tabs.
-4. **Why Zephra**: 8 benefit-driven value props.
-5. **How it works**: scroll-driven 6-step engine with "your effort vs Zephra's effort", progress rail and a live workspace panel.
-6. **Mid-page CTA** with proof.
-7. **Trust & control**: Act / Ask / Investigate / Wait decision router, guardrails, risk reducers.
-8. **FAQ** with FAQPage schema.
-9. **Closure**: honest urgency, full recap, 2-offer ladder (demo or free assessment), doubt killers.
-10. Footer and a sticky mobile CTA.
+1. **Hero**: SEO kicker inside the H1, A/B headline, segment pain line, primary & low-risk CTAs, risk reducer, +60% stat & client names. On the right, a product panel: a sample funnel and a decision log showing Act, Ask, Investigate & Wait.
+2. **Results**: client names, 3 reported metrics with qualifiers, testimonial slot (hidden until a quote is approved).
+3. **Why Zephra**: 3 points, plus sample scenarios in tabs (lead quality, channel budget, landing pages).
+4. **How it works**: 6 steps in vertical tabs. Each shows a sample stage, what Zephra does, your part and the output. Tabs auto-advance while visible and stop on click.
+5. **Control**: 4 rules (spending limits, approval rules, account permissions, change boundaries) + link to security.
+6. **FAQ**: 5 questions with FAQPage schema.
+7. **Closing CTA**: demo or free assessment, plus doubt killers.
+8. Footer.
 
 ## A/B testing
 
@@ -99,10 +97,10 @@ The homepage follows a high-converting order where each section answers the visi
 
 | Experiment | Arms | Weights |
 |------------|------|---------|
-| Headline | **A** rotating headline (control) · **B** dream outcome · **C** pain-led · **D** three-part formula (result + timeframe + emotional payoff) | 25 / 25 / 25 / 25 |
-| Primary CTA | **A** "Book a demo" (control) · **B** "Book my 30-minute demo" · **C** inline work-email field | 34 / 33 / 33 |
+| Headline | **A** "Zephra, the AI marketing platform that drives better marketing ROI." (control) · **D** "More qualified leads in 30 days, without losing control of your ad spend." | 50 / 50 |
+| Primary CTA | **A** "Book a demo" button (control) · **C** inline work-email field that pre-fills `/demo` | 50 / 50 |
 
-Change the weights or add arms in `lib/experiments.ts`. The static routes are generated from it automatically.
+Two arms per test keeps each test readable at launch traffic. Change the weights or add arms in `lib/experiments.ts` (and the route regex there). The static routes are generated from it automatically.
 
 ### Traffic-source decision tree (`lib/traffic.ts`)
 
@@ -122,7 +120,7 @@ The promise is the same for everyone. Only the pain line, secondary CTA and nav 
 ```
 /?ab=hd-cc              force headline D + email CTA
 /?seg=search            force the search segment
-/?ab=hb-ca&seg=social   combine both
+/?ab=ha-cc&seg=social   combine both
 ```
 
 ### Events
@@ -136,7 +134,6 @@ All events carry the variant and segment. They are stored by `/api/events` and p
 | `scroll_depth` | 25, 50, 75 and 90% of the page. |
 | `demo_step1` | Work email accepted on `/demo`. |
 | `demo_submit` | Demo request saved. |
-| `tour_open`, `tour_complete` | Product tour opened or watched to the end. |
 
 ### Reading the report
 
@@ -147,31 +144,32 @@ The `/ab` dashboard (or `GET /api/ab-report`) shows, per arm: visitors, CTA rate
 - Check the **by-segment** table before rolling out a winner.
 - To roll out, set the winning arm's weight to 100 in `lib/experiments.ts`.
 
-Traffic planning: at a 2 to 3% demo rate, each arm needs roughly 14,000 to 21,000 visitors. With low traffic, test 2 arms at a time.
+Traffic planning: at a 2 to 3% demo rate, each arm needs roughly 14,000 to 21,000 visitors to detect a 20% relative lift. With 2 arms per test, that is about 28,000 to 42,000 homepage visitors per test.
 
 ## Editing copy
 
 All copy, numbers and links are in **`lib/content.ts`**. Components only render it.
 
+- Title accents: wrap the key phrase of a section title in `{braces}` to set it in serif italic. Use `plain()` from `components/Accent.tsx` if a title is ever reused in metadata.
 - Copy rules: short sentences, no em or en dashes (use `&`, commas or "and"), checkmark bullets, CAPS for emphasis.
 - Never claim a "guarantee" or "the only".
-- The copy deck with the reasoning behind each headline, value prop and CTA is in [`docs/COPY.md`](docs/COPY.md).
+- The copy deck with the reasoning behind each headline, section and CTA is in [`docs/COPY.md`](docs/COPY.md).
 - How each CRO, A/B and SEO plan item is implemented: [`docs/CRO-PLAYBOOK.md`](docs/CRO-PLAYBOOK.md).
 
 ## Project structure
 
 ```
 app/
-  layout.tsx            Metadata, fonts, no-flash theme script
+  layout.tsx            Metadata, fonts, `js` class for reveal animations
   page.tsx              Fallback homepage (control)
-  v/[combo]/            The 48 static A/B variants
+  v/[combo]/            The 16 static A/B variants
   platform/             Hub + 6 service pages (+ OG images)
   demo/                 2-step demo form page
   ab/                   A/B dashboard
   api/                  events · ab-report · demo-requests
   sitemap.ts robots.ts opengraph-image.tsx not-found.tsx icon.svg
-  globals.css           Design system, all styles, dark & light themes
-components/             Hero, HowItWorks, Closure, Navbar, ProductTour, ...
+  globals.css           Design system & all styles (light only)
+components/             Hero, HeroPanel, Results, Why, HowItWorks, Control, Faq, ClosingCta, ...
 lib/
   content.ts            ALL copy & data
   experiments.ts        A/B arms, weights, route encoding
@@ -188,9 +186,10 @@ docs/                   COPY.md, CRO-PLAYBOOK.md
 ## Performance notes
 
 - Every variant and service page is static HTML. The proxy only reads cookies and rewrites.
-- Fonts: Inter & JetBrains Mono, latin subset, self-hosted by `next/font`. The "₹" glyph comes from a device font (`'Zx Rupee'` in `globals.css`) to avoid an extra 84 KB font download.
-- Below-the-fold sections use `content-visibility: auto` so the browser skips their layout until they near the viewport. The `contain-intrinsic-size` values in `globals.css` are measured content heights per breakpoint. **If you add or remove a lot of content in a section, re-measure them** and run `scripts/cv-check.mjs`.
-- Animations use `transform` and `opacity` so they don't trigger layout.
+- Fonts: Instrument Sans (reading), Instrument Serif italic (one accent phrase per title, the `{...}` markers in `lib/content.ts`, rendered by `components/Accent.tsx`) & IBM Plex Mono (product labels). Latin subset, self-hosted by `next/font`. The "₹" glyph comes from a device font (`'Zx Rupee'` in `globals.css`) to avoid an extra font download.
+- Light only. No theme toggle and no theme script.
+- Animations run once, use `transform` and `opacity`, and are off with `prefers-reduced-motion`.
+- Lab numbers (`scripts/vitals.mjs`, median of 3): homepage LCP ~1.8s and CLS 0 on Slow 4G + 4x CPU; LCP under 0.5s on desktop. Mobile TBT is 0.5 to 0.8s under 4x CPU throttling, mostly React & Next.js hydration (pages with almost no client code measure about the same). Confirm with PageSpeed Insights on the live URL.
 
 ## QA scripts
 
@@ -203,13 +202,10 @@ ZEPHRA_ADMIN_TOKEN=local-test-token npx next start -p 3100
 
 | Command | Checks |
 |---------|--------|
-| `node scripts/fold.mjs` | H1, CTA & proof above the fold: 7 viewports × 4 headlines × 2 CTA styles |
-| `node scripts/cv-check.mjs` | Anchor jumps, reveal animations, How it works progress, scroll depth, fonts |
+| `node scripts/fold.mjs` | H1, CTA & proof above the fold: 7 viewports × 2 headlines × 2 CTA styles |
 | `node scripts/vitals.mjs mobile 3` | FCP, LCP, CLS, TBT & bytes (Slow 4G + 4x CPU, median of 3). Use `desktop` for no throttling. |
-| `node scripts/v2shots.mjs` | Screenshots + hero email → demo end-to-end test |
+| `node scripts/shots.mjs` | Hero & full-page screenshots (home, service, hub, demo) + hero email → demo end-to-end test |
 | `node scripts/e2e-demo.mjs` | Demo form end to end |
-| `node scripts/shoot.mjs` | Full-page screenshots |
-| `node scripts/sections.mjs dark 1440 900 d` | Per-section screenshots (theme, width, height, prefix) |
 
 Screenshots are saved to `.data/shots/` (git-ignored). Delete `.data/events.jsonl` and `.data/demo-requests.jsonl` after QA runs.
 

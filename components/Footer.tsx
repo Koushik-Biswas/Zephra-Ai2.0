@@ -3,25 +3,25 @@ import { Wordmark } from './Wordmark'
 
 export function Footer() {
   return (
-    <footer className="footer band-dark">
+    <footer className="footer">
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-brand">
             <Wordmark href="/" />
             <p>
-              <strong>{site.tagline}</strong>
-              <br />
-              {site.footerBlurb}
+              <strong>{site.tagline}</strong> {site.footerBlurb}
             </p>
           </div>
           {footer.columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <h2 className="footer-h">{col.title}</h2>
-              {col.links.map((l) => (
-                <a key={l.label} href={l.href}>
-                  {l.label}
-                </a>
-              ))}
+              <ul>
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
             </nav>
           ))}
         </div>
@@ -30,6 +30,9 @@ export function Footer() {
           <span>{footer.disclaimer}</span>
         </div>
       </div>
+      <p className="footer-giant" aria-hidden="true">
+        zephra
+      </p>
     </footer>
   )
 }

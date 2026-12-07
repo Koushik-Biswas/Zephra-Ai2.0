@@ -8,7 +8,7 @@ await page.setUserAgent(UA)
 const rows = []
 for (const [w, h] of vps) {
   await page.setViewport({ width: w, height: h, isMobile: w < 600, hasTouch: w < 600 })
-  for (const hv of ['a', 'b', 'c', 'd']) for (const cv of ['a', 'c']) {
+  for (const hv of ['a', 'd']) for (const cv of ['a', 'c']) {
     await page.goto(`http://localhost:3100/?ab=h${hv}-c${cv}&seg=search`, { waitUntil: 'networkidle0' })
     const r = await page.evaluate(() => {
       const b = (s) => Math.round(document.querySelector(s)?.getBoundingClientRect().bottom ?? -1)
