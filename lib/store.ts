@@ -1,4 +1,5 @@
 import { appendFile, mkdir, readFile } from 'node:fs/promises'
+import os from 'node:os'
 import path from 'node:path'
 
 /**
@@ -6,11 +7,21 @@ import path from 'node:path'
  * At scale (100k+ visitors/day) point the tracker at GA4/PostHog and the
  * demo form at your CRM instead. Interfaces stay the same.
  */
-const DATA_DIR = process.env.ZEPHRA_DATA_DIR || path.join(/*turbopackIgnore: true*/ process.cwd(), '.data')
+/** Serverless hosts (Vercel) only allow writes to the temp folder, which is wiped between instances. */
+export const EPHEMERAL = Boolean(process.env.VERCEL) && !process.env.ZEPHRA_DATA_DIR
+const DATA_DIR =
+  process.env.ZEPHRA_DATA_DIR || (EPHEMERAL ? path.join(os.tmpdir(), 'zephra') : path.join(/*turbopackIgnore: true*/ process.cwd(), '.data'))
 
+/** Never throws: a storage problem must not break a visitor's request. */
 export async function appendRecord(file: string, record: unknown) {
-  await mkdir(DATA_DIR, { recursive: true })
-  await appendFile(path.join(DATA_DIR, file), JSON.stringify(record) + '\n', 'utf8')
+  try {
+    await mkdir(DATA_DIR, { recursive: true })
+    await appendFile(path.join(DATA_DIR, file), JSON.stringify(record) + '\n', 'utf8')
+    return true
+  } catch (err) {
+    console.error(`[store] could not write ${file}:`, err instanceof Error ? err.message : err)
+    return false
+  }
 }
 
 export async function readRecords<T>(file: string): Promise<T[]> {

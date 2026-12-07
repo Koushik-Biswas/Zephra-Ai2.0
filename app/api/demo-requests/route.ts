@@ -1,4 +1,4 @@
-import { appendRecord, clip, isAdmin, readRecords } from '@/lib/store'
+import { EPHEMERAL, appendRecord, clip, isAdmin, readRecords } from '@/lib/store'
 import { decodeVariant } from '@/lib/experiments'
 import { demoPage } from '@/lib/content'
 
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   if (Object.keys(errors).length) return Response.json({ ok: false, errors }, { status: 422 })
 
   const variant = clip(data.variant, 12)
-  await appendRecord('demo-requests.jsonl', {
+  const record = {
     ts: new Date().toISOString(),
     name,
     email,
@@ -34,7 +34,11 @@ export async function POST(request: Request) {
     goal,
     variant: decodeVariant(variant) ? variant : '',
     source: clip(data.source, 120),
-  })
+  }
+  const saved = await appendRecord('demo-requests.jsonl', record)
+  // Temp storage does not survive between serverless instances: keep every lead in the runtime
+  // logs until the form is connected to a CRM.
+  if (EPHEMERAL || !saved) console.info('[demo-request]', JSON.stringify(record))
   return Response.json({ ok: true })
 }
 

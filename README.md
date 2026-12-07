@@ -217,6 +217,8 @@ Deploy to any Next.js 16 host. Vercel is the simplest:
 2. Set `ZEPHRA_ADMIN_TOKEN` in the project's environment variables.
 3. Deploy. The variants, hub and service pages are served from the CDN.
 
+**Storage on Vercel:** the project folder is read-only there, so the app writes to the temp folder instead (auto-detected via the `VERCEL` env var). Temp files are wiped between server instances, so on Vercel **every demo request is also printed to the runtime logs** as `[demo-request] {...}` (Vercel dashboard → project → Logs). A storage error never breaks the visitor's form. The `/ab` report only sees the current instance's events there.
+
 **Storage at scale:** the JSONL files work for launch and a single server. Serverless hosts don't keep files between requests, so for production traffic:
 
 - read the `dataLayer` events in GA4 or PostHog, and
